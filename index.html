@@ -546,7 +546,7 @@
   html[data-theme="dark"] .wk-bars .wb.today .b{background:linear-gradient(180deg,#8A5A6B,#8A6B52)}
   html[data-theme="dark"] .wk-cmp{background:#2A2433;color:#CFC7DA}
 
-  /* 7살 눈높이 모드 */
+  /* 어린이 눈높이 모드 */
   body.kid .task{padding:15px 2px}
   body.kid .task .t-title{font-size:17px;font-weight:800}
   body.kid .check{width:40px;height:40px;font-size:19px}
@@ -689,12 +689,12 @@
   var STORE = 'uri_family_v1';
   var ORDER = ['dad','mom','seojin','ria'];
   var FAMILY = {
-    dad:   {name:'아빠', role:'David', img:'assets/dad.png', color:'#8FD3C7', sub:'품질 엔지니어'},
-    mom:   {name:'엄마', role:'명화', img:'assets/mom.png', color:'#FFB3A7', sub:'우리 집 대장'},
-    seojin:{name:'서진이(뽑시)', role:'중2', img:'assets/seojin.png', color:'#9CC8F5', sub:'중학교 2학년'},
-    ria:   {name:'리아(먹짱이)', role:'7살', img:'assets/ria.png', color:'#FFD86B', sub:'일곱 살'}
+    dad:   {name:'아빠', role:'보호자', img:'assets/dad.png', color:'#8FD3C7', sub:'품질 엔지니어'},
+    mom:   {name:'엄마', role:'보호자', img:'assets/mom.png', color:'#FFB3A7', sub:'우리 집 대장'},
+    seojin:{name:'첫째', role:'학생', img:'assets/seojin.png', color:'#9CC8F5', sub:'청소년'},
+    ria:   {name:'둘째', role:'어린이', img:'assets/ria.png', color:'#FFD86B', sub:'어린이'}
   };
-  /* 접속자별 상태 프리셋 — 아빠·엄마·서진이(뽑시)·리아(먹짱이) */
+  /* 접속자별 상태 프리셋 — 아빠·엄마·첫째·둘째 */
   var STATUS = {
     dad:{
       '출근':{e:'🚗', msg:'회사로 가고 있어요'},
@@ -715,14 +715,14 @@
       '휴식':{e:'😴', msg:'쉬고 있어요'}
     },
     ria:{
-      '유치원/놀이':{e:'🎨', msg:'유치원에서 신나게 놀고 있어요'},
+      '놀이 시간':{e:'🎨', msg:'신나게 놀고 있어요'},
       '간식시간':{e:'🍓', msg:'간식을 먹는 시간이에요'},
       '책 읽기':{e:'📖', msg:'책을 읽고 있어요'},
       '낮잠/휴식':{e:'🌙', msg:'자거나 쉬고 있어요'}
     }
   };
-  var DEFAULT_STATUS = {dad:'현장', mom:'집', seojin:'공부 중', ria:'유치원/놀이'};
-  /* 보상 상점 쿠폰 — 서진이(뽑시): 용돈 / 리아(먹짱이): 칭찬 별 */
+  var DEFAULT_STATUS = {dad:'현장', mom:'집', seojin:'공부 중', ria:'놀이 시간'};
+  /* 보상 상점 쿠폰 — 첫째: 용돈 / 둘째: 칭찬 별 */
   var REWARD_TPL = [
     {t:'주말 저녁 메뉴 선택권', e:'🍽', k:'money', cost:3000},
     {t:'아빠랑 보드게임 1판', e:'🎲', k:'money', cost:1500},
@@ -766,17 +766,17 @@
     {e:'🧺', t:'각자 물건 하나씩 정리하기', s:'5분만 투자해요'},
     {e:'🚶', t:'가족 산책 20분', s:'송도 바람을 느껴봐요'},
     {e:'🎲', t:'보드게임 한 판', s:'이기는 사람이 간식 담당!'},
-    {e:'🎵', t:'가족 노래 한 곡 따라 부르기', s:'먹짱이가 좋아하는 노래로'},
+    {e:'🎵', t:'가족 노래 한 곡 따라 부르기', s:'둘째가 좋아하는 노래로'},
     {e:'🎨', t:'같이 그림 한 장 그리기', s:'주제는 "우리 집"' },
     {e:'🥛', t:'다 같이 물 한 잔 마시기', s:'건강 체크!'},
-    {e:'📖', t:'리아(먹짱이)에게 책 한 권 읽어주기', s:'서진이 오빠 차례!'},
+    {e:'📖', t:'둘째에게 책 한 권 읽어주기', s:'첫째 오빠 차례!'},
     {e:'🧦', t:'양말 짝 맞추기 대회', s:'제일 빨리 맞춘 사람 승'},
     {e:'🌙', t:'오늘 고마웠던 일 한 가지 말하기', s:'잠들기 전 5분'},
-    {e:'🥗', t:'과일 깎아서 같이 먹기', s:'먹짱이는 접시 준비'},
+    {e:'🥗', t:'과일 깎아서 같이 먹기', s:'둘째는 접시 준비'},
     {e:'🧹', t:'현관 신발 정리하기', s:'다 같이 3분'},
     {e:'🃏', t:'끝말잇기 10번 성공하기', s:'이어지면 하이파이브'},
     {e:'📺', t:'다 같이 좋아하는 영상 10분 보기', s:'리모컨은 엄마가'},
-    {e:'🧸', t:'리아(먹짱이)랑 인형놀이 10분', s:'아빠·엄마도 참여'},
+    {e:'🧸', t:'둘째랑 인형놀이 10분', s:'아빠·엄마도 참여'},
     {e:'☎️', t:'할머니께 안부 전화', s:'한 사람씩 인사해요'},
     {e:'🌱', t:'베란다 화분에 물 주기', s:'식물도 가족이에요'}
   ];
@@ -1135,8 +1135,8 @@
     }
     $('#userChips').innerHTML = ORDER.map(function(w){
       var f = FAMILY[w];
-      var nm = w === 'seojin' ? '서진이' : w === 'ria' ? '리아' : f.name;
-      var rl = w === 'seojin' ? '(뽑시)' : w === 'ria' ? '(먹짱이)' : f.role;
+      var nm = f.name;
+      var rl = f.role;
       return '<button class="uchip ' + (state.currentUser===w?'active':'') + '" data-act="user" data-who="' + w + '" aria-pressed="' + (state.currentUser===w) + '" aria-label="' + esc(f.name) + '">' +
         '<img src="' + f.img + '" alt=""><span><b>' + nm + '</b><span class="role">' + rl + '</span></span></button>';
     }).join('');
@@ -1351,7 +1351,7 @@
       var monthSum = state.walletLog.filter(function(l){ return l.who==='seojin' && l.kind==='money' && l.amount>0 && monthKey(new Date(l.at))===month; }).reduce(function(s,l){ return s+l.amount; },0);
       var logs = state.walletLog.filter(function(l){ return l.who==='seojin' && l.kind==='money'; }).slice(-3).reverse();
       return '<div class="card wallet">' +
-        '<div class="lab">서진이(뽑시) 용돈 통장</div>' +
+        '<div class="lab">첫째 용돈 통장</div>' +
         '<div class="amt">' + fmt(state.wallet.seojin) + '<small>원</small></div>' +
         '<div style="font-size:11px;color:#8C7A62;font-weight:700;margin-top:3px">이번 달 +' + fmt(monthSum) + '원 · 할 일을 끝내면 쌓여요</div>' +
         (logs.length ? '<div style="margin-top:10px">' + logs.map(function(l){
@@ -1365,7 +1365,7 @@
       var need = 20;
       var pct = Math.min(100, Math.round(stars / need * 100));
       return '<div class="card wallet" style="background:linear-gradient(135deg,#FFF1C9,#FFE4EC)">' +
-        '<div class="lab">리아(먹짱이)의 칭찬 별</div>' +
+        '<div class="lab">둘째의 칭찬 별</div>' +
         '<div class="row" style="align-items:flex-end"><div class="amt">' + stars + '<small>개</small></div>' +
         '<div style="margin-left:auto;font-size:10.5px;color:#9A8261;font-weight:700">보상까지 ' + Math.max(0, need-stars) + '개</div></div>' +
         '<div class="stars">' + Array.from({length: Math.min(5, Math.ceil(stars/4))}, function(){ return '⭐'; }).join('') + '</div>' +
@@ -1387,7 +1387,7 @@
         '<div class="stat" style="background:#F7FCFA"><b>' + weekStampTotal() + '</b><span>이번 주 도장</span></div>' +
         '<div class="stat" style="background:#FFF9F0"><b>' + currentStreak() + '일</b><span>연속 달성</span></div>' +
       '</div>' +
-      '<div style="font-size:11px;color:#7C8A85;margin-top:10px;line-height:1.5">서진이(뽑시) 용돈 <b>' + fmt(state.wallet.seojin) + '원</b> · 리아(먹짱이) 별 <b>' + state.wallet.ria + '개</b><br>아이들 할 일을 끝내면 여기서 바로 보여요.</div>' +
+      '<div style="font-size:11px;color:#7C8A85;margin-top:10px;line-height:1.5">첫째 용돈 <b>' + fmt(state.wallet.seojin) + '원</b> · 둘째 별 <b>' + state.wallet.ria + '개</b><br>아이들 할 일을 끝내면 여기서 바로 보여요.</div>' +
       '</div>';
   }
 
@@ -1413,7 +1413,7 @@
         '<button class="btn ' + (done?'soft':'primary') + '" data-act="mission-done">' + (done?'✓ 완료했어요':'✋ 다 같이 했어요') + '</button>' +
         '<button class="btn ghost" data-act="mission-draw">🎲 다른 미션</button>' +
       '</div>' +
-      (big ? '<div class="stamp-legend"><span>미션을 완료하면 도장판에 🎯 도장이 찍혀요.</span><span>서진이(뽑시) +500원 · 리아(먹짱이) +별2 보너스</span></div>' : '') +
+      (big ? '<div class="stamp-legend"><span>미션을 완료하면 도장판에 🎯 도장이 찍혀요.</span><span>첫째 +500원 · 둘째 +별2 보너스</span></div>' : '') +
       '</div>';
   }
 
@@ -1451,8 +1451,8 @@
     // 아이들 기록
     html += '<div class="card"><div class="card-h"><h2>👦👧 아이들 이번 달 기록</h2><span class="right">' + monthKey(new Date()).replace('-','.') + '</span></div>' +
       '<div class="grid2">' +
-        '<div class="stat" style="background:#F2F8FF"><b>' + fmt(state.wallet.seojin) + '원</b><span>서진이(뽑시) 용돈</span></div>' +
-        '<div class="stat" style="background:#FFF8E4"><b>' + state.wallet.ria + '개</b><span>리아(먹짱이) 별</span></div>' +
+        '<div class="stat" style="background:#F2F8FF"><b>' + fmt(state.wallet.seojin) + '원</b><span>첫째 용돈</span></div>' +
+        '<div class="stat" style="background:#FFF8E4"><b>' + state.wallet.ria + '개</b><span>둘째 별</span></div>' +
       '</div>' +
       '<div style="font-size:10.5px;color:#A49CA2;margin-top:9px">미션 완료 보너스도 여기에 함께 쌓여요.</div></div>';
 
@@ -1525,7 +1525,7 @@
     petExpPatch(6);
     save(); renderAll();
     chime('done'); confetti(30);
-    banner('🎯','가족 미션 완료!','도장판에 🎯 도장이 찍혔어요. 서진이(뽑시) +500원, 리아(먹짱이) +별2 보너스!', 9000);
+    banner('🎯','가족 미션 완료!','도장판에 🎯 도장이 찍혔어요. 첫째 +500원, 둘째 +별2 보너스!', 9000);
   }
 
   function drawMission(){
@@ -1545,10 +1545,10 @@
     if(state.wallet.ria < need){ toast('별 ' + need + '개를 모으면 보상을 받을 수 있어요. 지금 ' + state.wallet.ria + '개!'); return; }
     state.wallet.ria -= need;
     state.riaCoupons += 1;
-    addLog('ria','star',-need,'리아(먹짱이) 보상 쿠폰 교환');
+    addLog('ria','star',-need,'둘째 보상 쿠폰 교환');
     save(); renderAll();
     confetti(40); chime('done');
-    openModal('<h3>🎁 리아(먹짱이) 보상 쿠폰</h3><div class="sub">별 ' + need + '개를 모았어요!</div>' +
+    openModal('<h3>🎁 둘째 보상 쿠폰</h3><div class="sub">별 ' + need + '개를 모았어요!</div>' +
       '<div style="text-align:center;padding:14px 0 4px"><div style="font-size:52px">🎟️</div>' +
       '<div style="font-size:17px;font-weight:900;margin-top:6px">간식·놀이 쿠폰 1장</div>' +
       '<div style="font-size:11.5px;color:#8B8494;margin-top:4px">가족과 함께 무엇을 할지 정해 보세요.<br>보유 쿠폰 ' + state.riaCoupons + '장</div></div>' +
@@ -1701,7 +1701,7 @@
     var d = ensureDay(todayKey());
     var modes = [{v:25,l:'25분'},{v:50,l:'50분'},{v:'free',l:'자유'}];
     $('#timerCard').innerHTML = '<div class="card timer-card">' +
-      '<div class="card-h"><h2>⏱ 공부 타이머</h2><span class="right">' + (state.currentUser==='ria'?'리아(먹짱이)도 함께!':'집중할 때') + '</span></div>' +
+      '<div class="card-h"><h2>⏱ 공부 타이머</h2><span class="right">' + (state.currentUser==='ria'?'둘째도 함께!':'집중할 때') + '</span></div>' +
       '<div class="modes">' + modes.map(function(x){
         return '<button data-act="tmode" data-min="' + x.v + '" class="' + (String(timer.mode)===String(x.v)?'on':'') + '">' + x.l + '</button>';
       }).join('') + '</div>' +
@@ -1775,7 +1775,7 @@
         '<div class="stat" style="background:#F7FCFA"><b>' + week + '분</b><span>이번 주 집중</span></div>' +
         '<div class="stat" style="background:#FFF9F0"><b>' + sessions + '회</b><span>완료 세션</span></div>' +
       '</div>' +
-      '<div style="font-size:11px;color:#8B8494;margin-top:9px">25분 집중 · 5분 휴식 리듬을 추천해요. 서진이(뽑시)는 학원 숙제 전에 한 세션!</div>' +
+      '<div style="font-size:11px;color:#8B8494;margin-top:9px">25분 집중 · 5분 휴식 리듬을 추천해요. 첫째는 학원 숙제 전에 한 세션!</div>' +
       '</div>';
   }
 
@@ -2179,7 +2179,7 @@
 
   function openEventModal(){
     openModal('<h3>📅 가족 일정 추가</h3><div class="sub">가족 모두에게 보여요.</div>' +
-      '<div class="field"><label>일정 이름</label><input id="evTitle" placeholder="예: 서진이 학원, 가족 외식" maxlength="40"></div>' +
+      '<div class="field"><label>일정 이름</label><input id="evTitle" placeholder="예: 첫째 학원, 가족 외식" maxlength="40"></div>' +
       '<div class="grid2"><div class="field"><label>시간</label><input type="time" id="evTime" value="' + hhmm(new Date()) + '"></div>' +
       '<div class="field"><label>누구</label><select id="evWho">' + ORDER.map(function(w){ return '<option value="' + w + '">' + FAMILY[w].name + '</option>'; }).join('') + '</select></div></div>' +
       '<div class="modal-actions"><button class="btn primary" data-act="save-event">저장</button><button class="btn ghost" data-close="1">취소</button></div>');
@@ -2543,7 +2543,7 @@
       var left = 0;
       ORDER.forEach(function(w){ left += d2.tasks[w].filter(function(t){ return !t.done; }).length; });
       var r = d2.tasks.ria.filter(function(t){ return !t.done; }).length;
-      banner('🌆','오늘 하루 어땠어요?', left ? '아직 ' + left + '개 할 일이 남았어요. 리아(먹짱이)는 ' + r + '개!' : '오늘 할 일을 모두 끝냈어요. 도장판을 확인해 봐요 🌟', 20000);
+      banner('🌆','오늘 하루 어땠어요?', left ? '아직 ' + left + '개 할 일이 남았어요. 둘째는 ' + r + '개!' : '오늘 할 일을 모두 끝냈어요. 도장판을 확인해 봐요 🌟', 20000);
     }
   }
 
